@@ -1,0 +1,11 @@
+[project]
+name = "cat-game"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "flask>=3.0",
+    "sqlalchemy>=2.0",
+    "pytelegrambotapi>=4.0",
+    "pgzero>=1.2",
+    "requests>=2.28",
+]
