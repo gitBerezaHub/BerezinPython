@@ -65,7 +65,6 @@ def join():
 
 @app.route('/api/move', methods=['POST'])
 def move():
-    global coin_x, coin_y
     data = request.get_json()
     username = data.get('username', '')
     direction = data.get('direction', '')
@@ -102,60 +101,6 @@ def state():
             ],
             'coin': {'x': coin_x, 'y': coin_y}
         })
-
-
-_LEADERBOARD_HTML = '''<!DOCTYPE html>
-<html><head><title>Leaderboard</title>
-<style>
-  body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 8px 12px; border: 1px solid #ccc; text-align: left; }
-  th { background: #f0f0f0; }
-</style></head>
-<body>
-<h1>&#127942; Leaderboard</h1>
-<table>
-  <tr><th>Player</th><th>Time in game</th><th>Coins</th></tr>
-  {% for p in players %}
-  <tr><td>{{ p.username }}</td><td>{{ p.duration }}</td><td>{{ p.coins }}</td></tr>
-  {% endfor %}
-</table>
-</body></html>'''
-
-_ABOUT_HTML = '''<!DOCTYPE html>
-<html><head><title>About</title>
-<style>body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }</style>
-</head>
-<body>
-<h1>My AI Experience &amp; Skills</h1>
-<p>My experience with AI is focused on using it as a daily development tool:</p>
-<ul>
-  <li><strong>AI-assisted development</strong> — using AI coding assistants to write, review and debug code</li>
-  <li><strong>Prompt engineering</strong> — writing clear, structured prompts to get reliable results from LLMs</li>
-  <li><strong>Project configuration</strong> — setting up CLAUDE.md and similar instruction files so AI assistants follow project conventions</li>
-  <li><strong>Working with multiple models</strong> — comparing and using ChatGPT, DeepSeek and Perplexity for different tasks</li>
-</ul>
-</body></html>'''
-
-
-@app.route('/leaderboard')
-def leaderboard():
-    now = time.time()
-    with Session(engine) as session:
-        players = session.query(Player).order_by(Player.coins.desc()).all()
-        data = []
-        for p in players:
-            secs = int(now - p.joined_at)
-            mins, s = divmod(secs, 60)
-            data.append({'username': p.username,
-                         'duration': f'{mins}m {s}s',
-                         'coins': p.coins})
-    return render_template_string(_LEADERBOARD_HTML, players=data)
-
-
-@app.route('/about')
-def about():
-    return render_template_string(_ABOUT_HTML)
 
 
 if __name__ == '__main__':

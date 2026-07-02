@@ -1,8 +1,10 @@
+import os
+
 import requests
 import telebot
 from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"  # get a token from @BotFather in Telegram
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 SERVER_URL = "http://127.0.0.1:5000"
 
 bot = telebot.TeleBot(BOT_TOKEN)
@@ -44,4 +46,6 @@ def handle_move(call):
 
 
 if __name__ == "__main__":
+    print("Start")
     bot.polling()
+    print("Exit")

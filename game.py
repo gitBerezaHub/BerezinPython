@@ -1,17 +1,19 @@
 import requests
+from pgzero.builtins import Actor
+from pgzero.screen import Screen
+
+screen: Screen
 
 WIDTH = 800
 HEIGHT = 576
 TITLE = 'Cat Game'
 
 CELL = 32
-GRID_W = 25
-GRID_H = 18
 SERVER_URL = 'http://127.0.0.1:5000'
 
-MOVE_SPEED = 64.0      # pixels per second — one cell in 0.5 s
-FRAME_INTERVAL = 0.12  # seconds per animation frame
-POLL_INTERVAL = 0.5    # seconds between server polls
+MOVE_SPEED = 64.0
+FRAME_INTERVAL = 0.12
+POLL_INTERVAL = 0.5
 
 cats = {}
 coin_pos = (0, 0)
